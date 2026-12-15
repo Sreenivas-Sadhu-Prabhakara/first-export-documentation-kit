@@ -1,0 +1,19 @@
+# the built binary
+/first-export-documentation-kit
+/first-export-documentation-kit.exe
+
+# the kit — these are somebody's buyers, prices and registration numbers
+*-data.json
+*-data.json.tmp-*
+packing-list.csv
+documents-needed.csv
+
+# scratch space used while building
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

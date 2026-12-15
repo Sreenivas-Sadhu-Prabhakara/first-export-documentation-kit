@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>First-Export Documentation Kit · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> First-Export Documentation Kit <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your kit is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft &amp; handicraft exports · India and the Philippines</p>
+    <h1>Which documents does this export order actually need — and what do they say?</h1>
+    <p class="lede">A first craft export order does not stall on the goods. It stalls because nobody knew an IEC takes weeks, that an AD code is registered per port, or that the packing list has to agree with the invoice to the piece. Type the order in once: the tool works out the document list from the market, the mode, the payment terms and what the goods are made of, then drafts the four documents that can be drafted from the order itself.</p>
+    <div class="who">
+      <span class="pill">First-time craft exporters, artisan cooperatives, handicraft and handloom units</span>
+      <span class="pill reg">IEC · AD code · shipping bill · export declaration · certificate of origin · ISPM 15 · CITES</span>
+      <span class="pill">Runs on your machine. Files nothing.</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="ship-pick">Shipment <span class="hint">your own reference</span></label>
+      <select id="ship-pick"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to a date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="documents" aria-pressed="true">Documents needed</button>
+    <button type="button" data-tab="drafts" aria-pressed="false">The drafts</button>
+    <button type="button" data-tab="order" aria-pressed="false">The order</button>
+    <button type="button" data-tab="goods" aria-pressed="false">Goods &amp; cartons</button>
+    <button type="button" data-tab="settings" aria-pressed="false">You &amp; your numbers</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── documents needed ───────── -->
+  <section class="card panel" id="panel-documents">
+    <h2>What this shipment needs, in the order it has to be dealt with</h2>
+    <div id="doc-summary"></div>
+    <p class="empty" id="doc-empty" hidden>No shipment yet. Open <strong>The order</strong> and fill one in, or load the worked example under <strong>You &amp; your numbers</strong>.</p>
+    <div class="btnrow" id="doc-actions" hidden>
+      <a class="btn ghost" id="doc-export" href="api/documents.csv">Download the list</a>
+      <button class="btn ghost" type="button" id="doc-print">Print it</button>
+    </div>
+    <div id="doc-body"></div>
+    <h3 class="sub" id="checks-head" hidden>What does not add up</h3>
+    <div id="checks-body"></div>
+    <p class="note">The list comes from what you have told the tool: the market, how the goods travel, how you are paid and what you have ticked about the goods. It cannot see your goods, so a document it has not raised is one it was not asked about. <strong>The destination's own import requirements are not in this tool at all</strong> — ask your buyer what their customs needs on arrival, because that is the half of the problem no exporter's tool can answer.</p>
+  </section>
+
+  <!-- ───────── drafts ───────── -->
+  <section class="card panel" id="panel-drafts" hidden>
+    <h2>The drafts</h2>
+    <p class="hint">All four are computed from the one order below, which is the point: a quantity, a weight or a total cannot differ between them. The invoice and the packing list are documents you issue. The other two are not documents at all — they are the answers somebody else's form asks for.</p>
+    <nav class="tabs seg" id="draft-pick" aria-label="Documents"></nav>
+    <div class="btnrow" id="draft-actions" hidden>
+      <button class="btn ghost" type="button" id="draft-print">Print this document</button>
+      <a class="btn ghost" id="draft-text" href="api/draft.txt">Download it as text</a>
+      <a class="btn ghost" id="packing-csv" href="api/packing.csv">Packing list as CSV</a>
+    </div>
+    <div id="draft-body"></div>
+  </section>
+
+  <!-- ───────── the order ───────── -->
+  <section class="card panel" id="panel-order" hidden>
+    <h2>The order</h2>
+    <form id="order-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="o-ref">Your reference <span class="hint">how you will find this order again</span></label>
+          <div class="inp"><input type="text" id="o-ref" required placeholder="PO-4471"></div>
+        </div>
+        <div class="field">
+          <label for="o-market">Exporting from</label>
+          <select id="o-market"></select>
+        </div>
+      </div>
+
+      <h3 class="sub">Buyer</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="o-buyer-name">Buyer</label>
+          <div class="inp"><input type="text" id="o-buyer-name" placeholder="Nordwind Handel GmbH"></div>
+        </div>
+        <div class="field">
+          <label for="o-buyer-country">Country</label>
+          <div class="inp"><input type="text" id="o-buyer-country" placeholder="Germany"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-buyer-address">Address</label>
+          <div class="inp"><input type="text" id="o-buyer-address"></div>
+        </div>
+        <div class="field">
+          <label for="o-buyer-city">City and post code</label>
+          <div class="inp"><input type="text" id="o-buyer-city"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-buyer-tax">Buyer's tax / EORI reference <span class="hint">optional; their customs may want it</span></label>
+          <div class="inp"><input type="text" id="o-buyer-tax"></div>
+        </div>
+        <div class="field">
+          <label for="o-dest">Country of final destination <span class="hint">if not the buyer's own</span></label>
+          <div class="inp"><input type="text" id="o-dest"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-consignee-name">Consignee, if not the buyer <span class="hint">under a credit, this is dictated by the credit</span></label>
+          <div class="inp"><input type="text" id="o-consignee-name"></div>
+        </div>
+        <div class="field">
+          <label for="o-consignee-address">Consignee address</label>
+          <div class="inp"><input type="text" id="o-consignee-address"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-notify-name">Notify party <span class="hint">optional; goes on the bill of lading</span></label>
+          <div class="inp"><input type="text" id="o-notify-name"></div>
+        </div>
+        <div class="field">
+          <label for="o-notify-address">Notify address</label>
+          <div class="inp"><input type="text" id="o-notify-address"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">References and dates</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="o-invno">Invoice number</label>
+          <div class="inp"><input type="text" id="o-invno" placeholder="KC/EXP/001"></div>
+        </div>
+        <div class="field">
+          <label for="o-invdate">Invoice date</label>
+          <div class="inp"><input type="date" id="o-invdate"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-orderref">Buyer's order reference</label>
+          <div class="inp"><input type="text" id="o-orderref"></div>
+        </div>
+        <div class="field">
+          <label for="o-orderdate">Order date</label>
+          <div class="inp"><input type="date" id="o-orderdate"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">How it travels</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="o-mode">Mode</label>
+          <select id="o-mode"></select>
+        </div>
+        <div class="field">
+          <label for="o-incoterm">Delivery term</label>
+          <select id="o-incoterm"></select>
+        </div>
+        <div class="field">
+          <label for="o-incoplace">Named place <span class="hint" id="o-incoplace-hint"></span></label>
+          <div class="inp"><input type="text" id="o-incoplace" placeholder="Chennai"></div>
+        </div>
+      </div>
+      <p class="note" id="o-incoterm-note"></p>
+      <div class="row3">
+        <div class="field">
+          <label for="o-receipt">Place of receipt by the carrier</label>
+          <div class="inp"><input type="text" id="o-receipt"></div>
+        </div>
+        <div class="field">
+          <label for="o-pol">Port or airport of loading</label>
+          <div class="inp"><input type="text" id="o-pol" placeholder="Chennai (INMAA1)"></div>
+        </div>
+        <div class="field">
+          <label for="o-pod">Port or airport of discharge</label>
+          <div class="inp"><input type="text" id="o-pod" placeholder="Hamburg"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="o-final">Final destination</label>
+          <div class="inp"><input type="text" id="o-final"></div>
+        </div>
+        <div class="field">
+          <label for="o-carrier">Vessel, flight or consignment number</label>
+          <div class="inp"><input type="text" id="o-carrier"></div>
+        </div>
+        <div class="field">
+          <label for="o-shipby">Shipment on or before <span class="hint">the start-by dates work back from this</span></label>
+          <div class="inp"><input type="date" id="o-shipby"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-marks">Shipping marks <span class="hint">as stencilled on the cartons; they go on the bill of lading too</span></label>
+        <div class="inp"><input type="text" id="o-marks" placeholder="NWH / HAMBURG / PO 4471 / C.NO 1-30 / MADE IN INDIA"></div>
+      </div>
+
+      <h3 class="sub">How you are paid</h3>
+      <div class="row3">
+        <div class="field">
+          <label for="o-payment">Terms of payment</label>
+          <select id="o-payment"></select>
+        </div>
+        <div class="field">
+          <label for="o-paydays">Days of credit <span class="hint">on D/A or open account</span></label>
+          <div class="inp"><input type="number" id="o-paydays" min="0" max="3650" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="o-currency">Invoice currency</label>
+          <select id="o-currency"></select>
+        </div>
+      </div>
+      <div class="row3" id="o-lc-row" hidden>
+        <div class="field">
+          <label for="o-lcno">Credit number</label>
+          <div class="inp"><input type="text" id="o-lcno"></div>
+        </div>
+        <div class="field">
+          <label for="o-lcdate">Credit dated</label>
+          <div class="inp"><input type="date" id="o-lcdate"></div>
+        </div>
+        <div class="field">
+          <label for="o-lcexpiry">Credit expires</label>
+          <div class="inp"><input type="date" id="o-lcexpiry"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-rate">Exchange rate to your own currency <span class="hint">the rate the authority publishes for the period, not today's market rate — check current rules</span></label>
+        <div class="inp"><input type="text" id="o-rate" inputmode="decimal" placeholder="92.0000"></div>
+      </div>
+
+      <h3 class="sub">Charges</h3>
+      <p class="hint" id="o-charges-hint"></p>
+      <div class="row3">
+        <div class="field">
+          <label for="o-freight">Freight</label>
+          <div class="inp"><input type="text" id="o-freight" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="o-insurance">Insurance</label>
+          <div class="inp"><input type="text" id="o-insurance" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="o-discount">Discount</label>
+          <div class="inp"><input type="text" id="o-discount" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-other">Other charge</label>
+          <div class="inp"><input type="text" id="o-other" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="o-otherwhat">What it is for</label>
+          <div class="inp"><input type="text" id="o-otherwhat" placeholder="export packing"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Origin</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="o-origin-country">Country of origin of the goods</label>
+          <div class="inp"><input type="text" id="o-origin-country"></div>
+        </div>
+        <div class="field">
+          <label for="o-origin-region">State, province or district</label>
+          <div class="inp"><input type="text" id="o-origin-region"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label for="o-origin-asks"><input type="checkbox" id="o-origin-asks"> The buyer asked for a certificate of origin</label>
+        <label for="o-origin-pref"><input type="checkbox" id="o-origin-pref"> A preferential certificate is wanted, under a trade agreement</label>
+      </div>
+      <div class="row2" id="o-pref-row" hidden>
+        <div class="field">
+          <label for="o-origin-agreement">Trade agreement <span class="hint">the buyer knows which one applies on their side</span></label>
+          <div class="inp"><input type="text" id="o-origin-agreement"></div>
+        </div>
+        <div class="field">
+          <label for="o-origin-criterion">Origin criterion <span class="hint">in the agreement's own words; the issuing body will tell you which one you meet</span></label>
+          <div class="inp"><input type="text" id="o-origin-criterion"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-origin-body">Issuing body you will apply to <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="o-origin-body"></div>
+      </div>
+
+      <h3 class="sub">What the goods are, and what they are packed in</h3>
+      <p class="hint">Every tick here raises documents. A tick you leave clear tells the tool nothing — it cannot see your goods. If you are not sure whether something applies, that is the question to settle before you accept the order, not after.</p>
+      <div class="toggles" id="o-attributes"></div>
+
+      <h3 class="sub">What the buyer or the credit asked for</h3>
+      <p class="hint">One per line, in their words. Anything the tool does not recognise goes on the document list as a conditional item so it is not forgotten.</p>
+      <div class="field">
+        <label for="o-requires">Extra documents</label>
+        <div class="inp"><input type="text" id="o-requires" placeholder="Beneficiary's certificate; certificate of inspection"></div>
+      </div>
+      <div class="field">
+        <label for="o-notes">Your notes</label>
+        <div class="inp"><input type="text" id="o-notes"></div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save this order</button>
+        <button class="btn ghost" type="button" id="order-new">Start a new one</button>
+        <button class="btn ghost" type="button" id="order-delete">Delete this one</button>
+      </div>
+      <p class="note">Saving under a reference that is already in the kit updates that order. Your own details, your registration numbers and the figures you have set are shared across every order and live under <strong>You &amp; your numbers</strong>.</p>
+    </form>
+  </section>
+
+  <!-- ───────── goods and cartons ───────── -->
+  <section class="card panel" id="panel-goods" hidden>
+    <h2>Goods and cartons</h2>
+    <p class="hint">The invoice lines and the carton runs. They have to agree — the quantity sold and the quantity packed are the first two numbers anybody compares, and the tool shows you the reconciliation as you type.</p>
+
+    <h3 class="sub">Invoice lines</h3>
+    <div class="tablewrap">
+      <table class="breakdown board" id="lines-table">
+        <thead>
+          <tr><th>No.</th><th>Description</th><th>HS code</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate</th><th class="num">Amount</th><th>Material</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="lines-empty" hidden>No lines yet.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="l-description">Description <span class="hint">what customs can read, not "handicrafts"</span></label>
+        <div class="inp"><input type="text" id="l-description" placeholder="Hand-block-printed cotton cushion cover, 16 x 16 inches"></div>
+      </div>
+      <div class="field">
+        <label for="l-hs">HS code <span class="hint">the full national code — eight digits in both markets</span></label>
+        <div class="inp"><input type="text" id="l-hs" placeholder="63049290"></div>
+      </div>
+      <div class="field">
+        <label for="l-material">Material <span class="hint">a certificate of origin asks for it</span></label>
+        <div class="inp"><input type="text" id="l-material" placeholder="100% cotton, vegetable dyes"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="l-qty">Quantity</label>
+        <div class="inp"><input type="text" id="l-qty" inputmode="decimal" placeholder="1200"></div>
+      </div>
+      <div class="field">
+        <label for="l-unit">Unit</label>
+        <div class="inp"><input type="text" id="l-unit" placeholder="PCS"></div>
+      </div>
+      <div class="field">
+        <label for="l-price">Rate, per unit <span class="hint" id="l-price-cur"></span></label>
+        <div class="inp"><input type="text" id="l-price" inputmode="decimal" placeholder="3.10"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="line-add">Add this line</button>
+    </div>
+
+    <h3 class="sub">Carton runs</h3>
+    <p class="hint">A run is a stretch of identically packed cartons: "cartons 1 to 20, each holding 30 of line 1". Cartons are numbered from one and no two may carry the same number.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="packs-table">
+        <thead>
+          <tr><th>Cartons</th><th class="num">Count</th><th>Line</th><th class="num">Per carton</th><th class="num">Net kg</th><th class="num">Gross kg</th><th>Size cm</th><th class="num">CBM</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="packs-empty" hidden>Nothing packed yet.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="p-from">From carton</label>
+        <div class="inp"><input type="number" id="p-from" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="p-to">To carton</label>
+        <div class="inp"><input type="number" id="p-to" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="p-line">Invoice line</label>
+        <select id="p-line"></select>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="p-qty">Quantity per carton</label>
+        <div class="inp"><input type="text" id="p-qty" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="p-net">Net weight per carton <span class="hint">kg</span></label>
+        <div class="inp"><input type="text" id="p-net" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="p-gross">Gross weight per carton <span class="hint">kg</span></label>
+        <div class="inp"><input type="text" id="p-gross" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="p-length">Length <span class="hint">cm</span></label>
+        <div class="inp"><input type="text" id="p-length" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="p-width">Width <span class="hint">cm</span></label>
+        <div class="inp"><input type="text" id="p-width" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="p-height">Height <span class="hint">cm</span></label>
+        <div class="inp"><input type="text" id="p-height" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="pack-add">Add this run</button>
+    </div>
+    <div id="goods-totals"></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>You and your numbers</h2>
+    <p class="hint">Typed once, printed on everything. The tool has no way to tell whether a number is live — it checks the shapes that have a published shape and says nothing about the rest.</p>
+
+    <h3 class="sub">Your business</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="e-name">Name, as it is registered</label>
+        <div class="inp"><input type="text" id="e-name"></div>
+      </div>
+      <div class="field">
+        <label for="e-country">Country</label>
+        <div class="inp"><input type="text" id="e-country"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="e-address">Address</label>
+        <div class="inp"><input type="text" id="e-address"></div>
+      </div>
+      <div class="field">
+        <label for="e-city">City, district and post code</label>
+        <div class="inp"><input type="text" id="e-city"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="e-contact">Telephone and e-mail, as they go on the invoice</label>
+      <div class="inp"><input type="text" id="e-contact"></div>
+    </div>
+
+    <h3 class="sub">India</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="r-iec">IEC <span class="hint">ten characters; it is the PAN</span></label>
+        <div class="inp"><input type="text" id="r-iec"></div>
+      </div>
+      <div class="field">
+        <label for="r-pan">PAN</label>
+        <div class="inp"><input type="text" id="r-pan"></div>
+      </div>
+      <div class="field">
+        <label for="r-gstin">GSTIN <span class="hint">fifteen characters</span></label>
+        <div class="inp"><input type="text" id="r-gstin"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-adcode">AD code, at the port you ship from</label>
+        <div class="inp"><input type="text" id="r-adcode"></div>
+      </div>
+      <div class="field">
+        <label for="r-rcmc">RCMC number</label>
+        <div class="inp"><input type="text" id="r-rcmc"></div>
+      </div>
+      <div class="field">
+        <label for="r-council">Council that issued it</label>
+        <div class="inp"><input type="text" id="r-council" placeholder="Export Promotion Council for Handicrafts (EPCH)"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="r-udyam">Udyam registration <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="r-udyam"></div>
+      </div>
+      <div class="field toggles">
+        <label for="r-lut"><input type="checkbox" id="r-lut"> I export without payment of integrated tax, under a Letter of Undertaking</label>
+      </div>
+    </div>
+
+    <h3 class="sub">Philippines</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="r-tin">TIN</label>
+        <div class="inp"><input type="text" id="r-tin"></div>
+      </div>
+      <div class="field">
+        <label for="r-cprs">Bureau of Customs client profile reference</label>
+        <div class="inp"><input type="text" id="r-cprs"></div>
+      </div>
+      <div class="field">
+        <label for="r-peza">PEZA registration <span class="hint">ecozone locators only</span></label>
+        <div class="inp"><input type="text" id="r-peza"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="r-busname">Registered business name <span class="hint">DTI business name, or the registered company name</span></label>
+      <div class="inp"><input type="text" id="r-busname"></div>
+    </div>
+
+    <h3 class="sub">Your bank</h3>
+    <p class="hint">It goes on the invoice so the buyer can pay, and on the covering schedule where a bank handles the documents.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="r-bank">Bank and branch</label>
+        <div class="inp"><input type="text" id="r-bank"></div>
+      </div>
+      <div class="field">
+        <label for="r-bankaddr">Bank address</label>
+        <div class="inp"><input type="text" id="r-bankaddr"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-account">Account number</label>
+        <div class="inp"><input type="text" id="r-account"></div>
+      </div>
+      <div class="field">
+        <label for="r-swift">SWIFT / BIC</label>
+        <div class="inp"><input type="text" id="r-swift"></div>
+      </div>
+      <div class="field">
+        <label for="r-ifsc">IFSC <span class="hint">India</span></label>
+        <div class="inp"><input type="text" id="r-ifsc"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Periods and deadlines — every one of them yours to set</h3>
+    <p class="hint"><strong>There is no fee table anywhere in this tool, and no rate.</strong> A certificate-of-origin fee is the issuing body's, a fumigation charge is the provider's, a scheme rate is a schedule's. Everything below is a period or a date, shipped as a starting point and labelled <em>check current rules</em>, and the tool's arithmetic follows your figure the moment you change it. A sister tool in this catalogue once hardcoded a realisation period that later changed; that is why none of these is a constant.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="s-realisation">Period to realise the proceeds <span class="hint">months from the date of export — check current rules</span></label>
+        <div class="inp has-suf"><input type="number" id="s-realisation" min="1" max="120" step="1"><span class="suf">months</span></div>
+      </div>
+      <div class="field">
+        <label for="s-presentation">Presentation period under a credit <span class="hint">days after shipment; read your own credit</span></label>
+        <div class="inp has-suf"><input type="number" id="s-presentation" min="0" max="365" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="s-iecupdated">IEC last updated on <span class="hint">it is updated every year or deactivated</span></label>
+        <div class="inp"><input type="date" id="s-iecupdated"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="s-lut">Letter of Undertaking valid to <span class="hint">the date on your own acknowledgement — check current rules</span></label>
+        <div class="inp"><input type="date" id="s-lut"></div>
+      </div>
+      <div class="field">
+        <label for="s-rcmc">RCMC valid to <span class="hint">as printed on the certificate</span></label>
+        <div class="inp"><input type="date" id="s-rcmc"></div>
+      </div>
+      <div class="field">
+        <label for="s-iecwindow">IEC update window <span class="hint">months; the DGFT's to change — check current rules</span></label>
+        <div class="inp"><input type="text" id="s-iecwindow" placeholder="4-6"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">How long each document takes you</h3>
+    <p class="hint">These drive the "start by" dates and they are the weakest numbers in the tool: no authority in either market publishes a service standard anyone could quote, and the real answer depends on the office, the queue and the month. Every one of them is editable and the start dates move with it.</p>
+    <div id="lead-grid" class="row3"></div>
+
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save all of this</button>
+      <button class="btn ghost" type="button" id="load-sample">Load the worked example</button>
+    </div>
+    <p class="note">The worked example is an invented craft order — hand-block-printed cotton to a German buyer, sea freight, FOB, against a documentary credit. It is added as a shipment of its own and it will never overwrite registration numbers you have already typed.</p>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">One JSON file. It holds your buyers, your prices and your registration numbers, so it is written readable by you and nobody else, and written atomically — a crash cannot leave you with half of a new file. Back it up by copying that one file.</p>
+    <pre id="data-file-full"></pre>
+
+    <h3 class="sub">What the other tools in this catalogue do that this one does not</h3>
+    <p class="hint">Deliberate gaps. Duplicating any of these would be two places for them to go out of date. The addresses are plain text so you can copy them into your own browser; this tool makes no outbound request of any kind.</p>
+    <pre>Which council registers my product line, and which RCMC do I need?
+  https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/
+
+Which registrations, in which order, before my first shipment?
+  https://sreenivas-sadhu-prabhakara.github.io/first-export-onboarding-wizard-ph/
+
+Is the money back in time, and is the shipping bill closed in EDPMS?
+  https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/
+
+A garment order's proforma, invoice and packing list, with style and size breakdowns
+  https://sreenivas-sadhu-prabhakara.github.io/apparel-export-document-pack-generator/</pre>
+
+    <h3 class="sub">Official portals</h3>
+    <p class="hint">This tool has no connection to any government system and never contacts one. Plain text again, to copy out when you need it.</p>
+    <pre>India
+  Directorate General of Foreign Trade   https://www.dgft.gov.in
+  Indian Customs (ICEGATE)               https://www.icegate.gov.in
+  GST portal                             https://www.gst.gov.in
+
+Philippines
+  Bureau of Customs                      https://customs.gov.ph
+  Bureau of Internal Revenue             https://www.bir.gov.ph
+  Department of Trade and Industry       https://www.dti.gov.ph
+  Department of Agriculture              https://www.da.gov.ph
+
+Your customs broker, your freight forwarder, your bank and the buyer are
+where the particulars on these documents actually come from. Nothing typed
+here is checked against any of them.</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your kit stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

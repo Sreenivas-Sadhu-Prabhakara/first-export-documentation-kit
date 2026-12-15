@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>First-Export Documentation Kit · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for a first craft export order from India or the Philippines. It works out which documents the shipment actually needs — IEC, AD code, shipping bill or export declaration, certificate of origin, ISPM 15, CITES — and drafts the commercial invoice, packing list, certificate-of-origin request and customs declaration data sheet from one record, so no two of them can disagree.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> First-Export Documentation Kit <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft &amp; handicraft exports · India and the Philippines</p>
+    <h1>Which documents does this export order actually need — and what do they say?</h1>
+    <p class="lede">A first craft export order rarely stalls on the goods. It stalls because nobody knew an IEC takes weeks, that an AD code is registered port by port, or that the packing list has to agree with the invoice to the piece. Type the order in once: the tool works out the document list from the market, the mode, the payment terms and what the goods are made of, then drafts the four documents that can be drafted from the order itself.</p>
+    <div class="who">
+      <span class="pill">First-time craft exporters, artisan cooperatives, handicraft and handloom units</span>
+      <span class="pill reg">IEC · AD code · shipping bill · export declaration · certificate of origin · ISPM 15 · CITES</span>
+      <span class="pill">One binary, runs on your own machine, files nothing</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+
+    <p>There are two halves to a first export, and almost every tool only helps with one. The first half is <em>which pieces of paper does this shipment need, from whom, and by when</em>. The second is <em>what exactly do those pieces of paper say</em>. Getting the first half wrong costs weeks; getting the second half wrong costs a refused presentation at a bank or a consignment held at a port. This tool does both from one record.</p>
+
+    <p><strong>It works out the list.</strong> Not a generic checklist — a list for <em>this</em> shipment. Sea freight asks for a bill of lading; air freight an air waybill; post the Universal Postal Union customs declaration, which is a different animal with no document of title at all. A courier shipment moves the customs declaration onto the courier, which is why it is the easy first export and why it gives your bank nothing to examine. CIF and CIP make insurance a document you <em>owe the buyer</em>; every other Incoterm makes it a recommendation you should still take. A documentary credit adds the draft and a presentation period that can expire before the credit does. Solid wood packaging raises ISPM 15; plant material raises the phytosanitary certificate; a CITES-listed species raises a permit at the very top, where it cannot be missed.</p>
+
+    <p><strong>It says who issues each one, and what the requirement rests on.</strong> Every document names its issuing authority. Every requirement says whether it rests on a named instrument — and quotes it — or on a buyer's requirement, a carrier's contract, a bank's examination, or a convention. The distinction matters: one of those you cannot negotiate, and three of them you can.</p>
+
+    <p><strong>It says when to start.</strong> Working back from your shipment date by a lead time you set. An IEC you do not yet hold is weeks, not days, and the first-time exporter who discovers that on the day of dispatch has already missed the shipment. The tool turns a start-by date red once it has gone.</p>
+
+    <p><strong>It drafts four documents from one record.</strong> The commercial invoice, the packing list, the certificate-of-origin application data sheet, and the data sheet your customs declaration is filed from. All four are computed from the same numbers, so a quantity, a weight or a total <em>cannot</em> differ between them.</p>
+
+    <p><strong>It refuses to print quietly.</strong> If the pieces packed do not equal the pieces invoiced, if two carton runs number the same carton, if freight has been added to an FOB invoice, if the credit expires before the documents can be presented — every draft is stamped <strong>DRAFT</strong> and carries the problems on its face.</p>
+
+    <h2>Worked example</h2>
+
+    <p>A weaving cooperative in Pedana, Andhra Pradesh, on 18 November 2026. Their first export order: 600 hand-block-printed cotton bed covers at €14.50 and 1,200 cushion covers at €3.10, to a buyer in Hamburg, sea freight out of Chennai, FOB, against a documentary credit expiring 31 December. They plan to ship on 12 December. Thirty cartons, 378 kg net, 415 kg gross, 2.760 CBM.</p>
+
+<pre>Invoice value   EUR 12,420.00   Euros Twelve Thousand Four Hundred Twenty Only
+FOB value       EUR 12,420.00   (freight and insurance are the buyer's under FOB)
+In rupees       INR 11,42,640.00 at 92.0000 INR per EUR
+
+Documents          11 required · 5 apply to you · 4 worth having
+Start first        Importer-Exporter Code — start by 2026-11-12 (30-day lead)
+
+Before you can export at all
+  IEC                  DGFT                         Foreign Trade (D&amp;R) Act, 1992
+  Annual IEC update    DGFT                         not updated = deactivated
+  AD code at Chennai   your bank, then Customs      registered per port
+  Letter of Undertaking GST portal, Form GST RFD-11 rule 96A, CGST Rules 2017
+  RCMC                 EPCH / HEPC                  for Policy benefits, and for a council CoO
+
+Filed at export clearance
+  Shipping bill        your customs broker          section 50, Customs Act 1962
+  Scheme claimed       declared on the bill         cannot be added afterwards
+
+Presented to the bank
+  Bill of lading       the line or your forwarder   it controls the goods
+  The credit's own list within its presentation period
+
+What does not add up
+  caution  Shipping on 2026-12-12 leaves until 2027-01-02 to present the
+           documents at 21 days, but the credit expires on 2026-12-31.
+           The expiry is the harder of the two deadlines.</pre>
+
+    <p>That last line is the one worth the whole tool. Nothing about the order is wrong; the goods are packed, the invoice balances, the weights agree. But the credit expires before the presentation period does, and a first-time exporter finds that out when the bank refuses the documents. Asking the buyer for an amendment on 18 November is a polite e-mail. Asking on 2 January is a negotiation.</p>
+
+    <h2>The four drafts</h2>
+
+    <p>Two are documents you issue. Two are not documents at all, and the tool says so on their face rather than letting anybody think they can be filed.</p>
+
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Commercial invoice</h3>
+        <p>Parties, references, transport, terms, the line table with HS codes, the build-up from the goods to the invoice value under your Incoterm, the total <em>in figures and in words</em>, and the declarations — including the prescribed GST export endorsement for the route you have chosen.</p>
+      </div>
+      <div class="feat">
+        <h3>Packing list</h3>
+        <p>Carton runs, per-run and total net and gross weight and CBM, shipping marks, and the invoiced-against-packed reconciliation printed on its own face so the person printing it sees a mismatch before anybody else does.</p>
+      </div>
+      <div class="feat">
+        <h3>Certificate-of-origin request</h3>
+        <p><strong>Not a certificate.</strong> The answers the issuing body's form asks for — consignment, route, packages, description, HS code, gross weight, invoice, and the origin criterion where a preference is claimed — with what to attach.</p>
+      </div>
+      <div class="feat">
+        <h3>Declaration data sheet</h3>
+        <p><strong>Not a declaration.</strong> The particulars your broker will ask you for, with the home-currency value at your own exchange rate. A shipping bill in India, an export declaration in the Philippines, and the right variant for post and courier.</p>
+      </div>
+    </div>
+
+    <h2>The checks</h2>
+
+    <p>Split between what will be refused and what is worth a look, because the two are not the same kind of problem.</p>
+
+    <ul>
+      <li><strong>Packed against invoiced.</strong> Per line, to the piece. This is the first thing anybody compares.</li>
+      <li><strong>Carton numbering.</strong> No two cartons may carry the same number; a gap in the run is flagged, because customs counts the cartons it is given.</li>
+      <li><strong>Charges against the Incoterm.</strong> Freight on an FOB invoice inflates the value declared for export. No freight under CFR understates it. Insurance is the seller's obligation only under CIF and CIP. One of the four maritime-only terms on an air or courier shipment is an error, not a style choice.</li>
+      <li><strong>HS codes.</strong> Fewer than six digits is not a classification. Six is the international heading, and the declaration wants the full national code — eight digits in both markets. The tool judges the length; it will not pretend to classify your goods.</li>
+      <li><strong>Your own numbers.</strong> GSTIN length and its PAN segment against the PAN you entered; IEC length; an IEC not updated for over a year; the invoice date against the Letter of Undertaking validity <em>you</em> entered; a lapsed RCMC. For the Philippines: TIN, the Bureau of Customs client profile, a PEZA reference for an ecozone locator.</li>
+      <li><strong>Origin.</strong> A preferential claim with no agreement or no criterion named. A country of origin that reads the same as the destination.</li>
+      <li><strong>The credit.</strong> An expiry before the shipment date, or before the presentation period runs out.</li>
+      <li><strong>What cannot be fixed later.</strong> A CITES-listed shipment with no permit in hand blocks every draft. So does an antiquity flag with nothing settled against it.</li>
+    </ul>
+
+    <h2>The named rules it implements</h2>
+
+    <h3>India</h3>
+    <p>No person may export without an <strong>Importer-Exporter Code</strong> — the <strong>Foreign Trade (Development and Regulation) Act, 1992</strong> and the Foreign Trade Policy — issued by the <strong>Directorate General of Foreign Trade</strong>. The DGFT also requires an IEC to be updated electronically every year, even when nothing has changed, or it is deactivated; the window and the consequence are the DGFT's to state and are a setting here.</p>
+    <p>The exporter makes entry of the goods by presenting a <strong>shipping bill</strong>, where they go in a vessel or an aircraft, or a bill of export where they go by land — <strong>section 50 of the Customs Act, 1962</strong>. By post, clearance happens at a Foreign Post Office; by courier, an authorised courier files in your name. The <strong>AD code</strong> that the bill is filed against, and that your bank reports the proceeds against, is registered <em>per port</em>: one registered at Nhava Sheva does nothing for a shipment leaving Chennai.</p>
+    <p>An export invoice carries the prescribed endorsement under <strong>rule 46 of the Central Goods and Services Tax Rules, 2017</strong>, stating whether the supply is made on payment of integrated tax or under a bond or <strong>Letter of Undertaking in Form GST RFD-11</strong> without payment of it — <strong>rule 96A</strong> of the same Rules. The tool prints the endorsement for the route chosen, and checks the invoice date against the LUT validity you enter. It asserts no validity of its own: the period is the rule's and the portal's, and it is a setting labelled <em>check current rules</em>.</p>
+    <p>The inland leg to the port is a domestic movement and may need an <strong>e-way bill</strong> under <strong>rule 138</strong> of those Rules, read with each State's own notification. There is no single national threshold and the tool states none.</p>
+    <p>Export of an <strong>antiquity</strong> is prohibited otherwise than by the Central Government or an authorised agency, and the <strong>Antiquities and Art Treasures Act, 1972</strong> provides for registration and certification by the <strong>Archaeological Survey of India</strong>. For a craft exporter this is not paperwork, it is a line: a genuine antiquity does not leave in a handicraft consignment, and a certificate that an article is <em>not</em> an antiquity is how a revival piece gets past the question.</p>
+
+    <h3>The Philippines</h3>
+    <p>Goods for export are declared to the <strong>Bureau of Customs</strong>, which clears them for loading — the <strong>Customs Modernization and Tariff Act, Republic Act No. 10863</strong>. The declaration is lodged against an accredited client profile in the Bureau's <strong>Client Profile Registration System</strong>, which is the Philippine equivalent of the registration that stops a first shipment: it is not same-day, and without it nothing can be lodged at all.</p>
+    <p>A <strong>phytosanitary certificate</strong> for plant products is issued by the <strong>Bureau of Plant Industry</strong>, the national plant protection organisation for the purposes of the International Plant Protection Convention. Wood and forest products sit inside the <strong>Department of Environment and Natural Resources</strong> regime, and Philippine fibres — abaca, piña and the rest — inside the <strong>Philippine Fiber Industry Development Authority</strong>'s. An ecozone locator exports under <strong>PEZA</strong>'s own procedure alongside the customs declaration. In each case the tool names the body and asks you to confirm what applies to your product, because what applies to a finished handicraft is not what applies to raw fibre.</p>
+
+    <h3>Both markets</h3>
+    <p><strong>ISPM 15</strong>, the International Standard for Phytosanitary Measures No. 15 of the <strong>International Plant Protection Convention</strong>, governs wood packaging material in international trade: solid wood crates, pallets and dunnage are treated and marked, or the destination may refuse, treat or destroy the consignment at your cost. Plywood, particle board and corrugated board are not solid wood and fall outside it — which is why many craft exporters pack in board on purpose. The tool keeps the packaging flag separate from the goods flag for exactly this reason.</p>
+    <p>The <strong>Convention on International Trade in Endangered Species of Wild Fauna and Flora</strong> is the one on this list that cannot be fixed afterwards. Several timbers used in craft are listed — rosewood among them — as are shell, coral and many reptile skins. A listed specimen shipped without a permit issued <em>before</em> export is seized, not delayed. It sits at the top of the list with the longest lead time, and an unticked permit blocks every draft.</p>
+    <p>A <strong>certificate of origin</strong> is not a requirement of your own country's export law. It is required by the destination's customs or by the buyer, and the agencies that issue it are the ones your own government has authorised to certify origin — for Indian handicrafts, the <strong>Export Promotion Council for Handicrafts (EPCH)</strong>; for handlooms, the <strong>Handloom Export Promotion Council (HEPC)</strong>; and authorised chambers of commerce. A <em>preferential</em> certificate is a different thing again: its form, its issuing body and the origin criterion you may claim all come from the trade agreement, and a preferential claim that fails is a duty bill the buyer will pass straight back to you.</p>
+    <p><strong>Incoterms 2020</strong> decides two things here and nothing else: whether freight and insurance belong in the invoice value, and whether an insurance document is one you owe the buyer. Under CIF and CIP, cover is the seller's obligation, at Institute Cargo Clauses (C) and (A) respectively. Under every other term you should still insure your own risk — craft goods are not replaceable — but the premium stays out of the invoice value, because that value is what gets declared for export.</p>
+    <p>Under a documentary credit the bank pays against documents and not against goods. Where the credit is silent on the presentation period, <strong>UCP 600</strong> allows twenty-one calendar days after the date of shipment and never later than the expiry of the credit. The tool holds that as a setting and tells you to read your own credit, because the credit always wins.</p>
+
+    <h2>Every figure is yours to set, and labelled "check current rules"</h2>
+
+    <p>This matters more than it sounds. A sister tool in this catalogue once hardcoded the period inside which export proceeds have to be realised. The period was later changed, and the tool went on confidently producing a due date that no longer existed — which is worse than producing none, because nobody checks a number a tool states with confidence.</p>
+
+    <p>So: <strong>there is no fee table anywhere in this tool, and no rate.</strong> Not a certificate-of-origin fee, which is the issuing body's. Not a fumigation charge, which is the provider's. Not a drawback or RoDTEP rate, which is a schedule's and changes. Every period, deadline and lead time lives in one file, is editable in the interface, carries the words <em>check current rules</em> where the user sees it, and the arithmetic follows your figure the moment you set one.</p>
+
+    <details class="assumptions">
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>Realisation period — 9 months, a setting.</strong> The general rule under the Foreign Exchange Management Act, 1999 and the Foreign Exchange Management (Export of Goods and Services) Regulations, 2015 has been nine months, and it has been varied before, for particular periods and particular exporters. The tool states it as <em>"as set in this tool"</em> and tells you to confirm it with your bank. It drives one line on the declaration sheet and nothing else.</p>
+      <p><strong>Presentation period — 21 days, a setting.</strong> The UCP 600 default where a credit is silent. Your credit states its own and the credit wins.</p>
+      <p><strong>IEC annual update window — April to June, a setting.</strong> What the DGFT has used. The window and the consequence of missing it are the DGFT's to state.</p>
+      <p><strong>Letter of Undertaking validity — no default at all.</strong> An LUT is filed for a financial year, but the tool asserts no end date: you type the one on your own acknowledgement, and the invoice date is checked against that. With nothing entered, the tool says it cannot check rather than passing you.</p>
+      <p><strong>Lead times — the weakest numbers here, every one a convention.</strong> Thirty days for an IEC, forty-five for a CITES permit, seven for a certificate of origin, and so on. No authority in either market publishes a service standard this tool could quote, and the real answer depends on the office, the queue and the month. Every one is editable and the start dates move with it.</p>
+      <p><strong>Where the tool ships nothing.</strong> No fee of any kind. No scheme rate and no scheme eligibility — the drawback and RoDTEP schedules are where that lives, and the tool says only that the claim is made on the bill and cannot be added later. No e-way bill threshold, because it is not one national figure. No CITES species list, because the appendices change and a stale list would be the most dangerous thing in the tool. No HS classification — only a judgement on the <em>length</em> of the code you typed.</p>
+      <p><strong>The destination's import requirements: not here at all.</strong> This is a deliberate hole and the tool points at it on the main screen. Whether your buyer's customs wants a certificate of origin, a fumigation certificate or a lab report is their country's rule, not yours, and it is the half of the problem no exporter-side tool can answer. Ask your buyer before you ship.</p>
+    </details>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+<pre># build it once, then run the binary anywhere
+go build -o first-export-documentation-kit .
+./first-export-documentation-kit
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./first-export-documentation-kit -addr 127.0.0.1:8137 -data ~/export-kit.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start with <strong>You &amp; your numbers</strong> — your business details, your registration numbers and the periods you want the tool to use — then <strong>Load the worked example</strong> to see a filled-in order you can take apart. Every number in that example is invented, and it will never overwrite registration numbers you have already typed.</p>
+<pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/first-export-documentation-kit
+cd first-export-documentation-kit
+go run .</pre>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your business details, your registration numbers, your buyers, your prices and your ticks. It is written with owner-only permissions, and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p>Money is held in <strong>integer minor units</strong> throughout — cents, paise, centavos — and quantities in thousandths. No binary float touches a price or a total. That is why the figures on the invoice, the packing list and the declaration sheet are the <em>same</em> figures rather than merely close ones, and why a bank comparing the total in words against the total in figures finds them agreeing.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any government portal, bank or carrier. The portal addresses in the interface are plain text for you to copy into your own browser.</p>
+
+    <h2>What other Open MSME tools do instead</h2>
+    <p>Deliberate gaps. Duplicating any of these would be two places for them to go out of date.</p>
+<pre>Which council registers my product line, and which RCMC do I need?
+  https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/
+
+Which registrations, in which order, before my first shipment?
+  https://sreenivas-sadhu-prabhakara.github.io/first-export-onboarding-wizard-ph/
+
+Is the money back in time, and is the shipping bill closed in EDPMS?
+  https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/
+
+A garment order's proforma, invoice and packing list, with style and size breakdowns
+  https://sreenivas-sadhu-prabhakara.github.io/apparel-export-document-pack-generator/</pre>
+
+    <div class="note">
+      <p><strong>It files nothing and it is connected to nothing.</strong> The shipping bill and the export declaration are filed by a customs broker or a courier. The certificate of origin is issued by a chamber or a council. The tool prints the particulars they will ask you for, and says so on the face of every sheet it produces.</p>
+      <p><strong>It cannot see your goods.</strong> Every product question — wood packaging, plant material, a CITES-listed species, an antiquity, dangerous goods — is one you answer. A document the tool has not raised is one it was not asked about, never a finding that you do not need it. If you are not certain whether a flag applies, that is the question to settle before you accept the order, not after.</p>
+      <p>This is a planning and drafting aid. It is not legal advice, it is not a customs broker, and it is not a substitute for one on a first shipment. Confirm every requirement, every period and every figure with the authority named against it — the DGFT, your customs broker, your bank, the issuing chamber or council, the Bureau of Customs, the Bureau of Plant Industry, your buyer — before you act on anything here.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
