@@ -344,7 +344,7 @@
     <p class="hint">The invoice lines and the carton runs. They have to agree — the quantity sold and the quantity packed are the first two numbers anybody compares, and the tool shows you the reconciliation as you type.</p>
 
     <h3 class="sub">Invoice lines</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="lines-table">
         <thead>
           <tr><th>No.</th><th>Description</th><th>HS code</th><th class="num">Quantity</th><th>Unit</th><th class="num">Rate</th><th class="num">Amount</th><th>Material</th><th></th></tr>
@@ -387,7 +387,7 @@
 
     <h3 class="sub">Carton runs</h3>
     <p class="hint">A run is a stretch of identically packed cartons: "cartons 1 to 20, each holding 30 of line 1". Cartons are numbered from one and no two may carry the same number.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="packs-table">
         <thead>
           <tr><th>Cartons</th><th class="num">Count</th><th>Line</th><th class="num">Per carton</th><th class="num">Net kg</th><th class="num">Gross kg</th><th>Size cm</th><th class="num">CBM</th><th></th></tr>
@@ -604,11 +604,11 @@
 
     <h3 class="sub">Where your data lives</h3>
     <p class="hint">One JSON file. It holds your buyers, your prices and your registration numbers, so it is written readable by you and nobody else, and written atomically — a crash cannot leave you with half of a new file. Back it up by copying that one file.</p>
-    <pre id="data-file-full"></pre>
+    <pre tabindex="0" id="data-file-full"></pre>
 
     <h3 class="sub">What the other tools in this catalogue do that this one does not</h3>
     <p class="hint">Deliberate gaps. Duplicating any of these would be two places for them to go out of date. The addresses are plain text so you can copy them into your own browser; this tool makes no outbound request of any kind.</p>
-    <pre>Which council registers my product line, and which RCMC do I need?
+    <pre tabindex="0">Which council registers my product line, and which RCMC do I need?
   https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/
 
 Which registrations, in which order, before my first shipment?
@@ -622,7 +622,7 @@ A garment order's proforma, invoice and packing list, with style and size breakd
 
     <h3 class="sub">Official portals</h3>
     <p class="hint">This tool has no connection to any government system and never contacts one. Plain text again, to copy out when you need it.</p>
-    <pre>India
+    <pre tabindex="0">India
   Directorate General of Foreign Trade   https://www.dgft.gov.in
   Indian Customs (ICEGATE)               https://www.icegate.gov.in
   GST portal                             https://www.gst.gov.in
@@ -648,5 +648,6 @@ here is checked against any of them.</pre>
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>
