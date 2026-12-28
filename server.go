@@ -96,10 +96,12 @@ type shipmentSummary struct {
 }
 
 type defaultsInfo struct {
-	RealisationMonths int `json:"realisationMonths"`
-	PresentationDays  int `json:"presentationDays"`
-	QtyPlaces         int `json:"qtyPlaces"`
-	RatePlaces        int `json:"ratePlaces"`
+	RealisationMonths        int `json:"realisationMonths"`
+	RealisationMonths2026    int `json:"realisationMonths2026"`
+	RealisationMonths2026INR int `json:"realisationMonths2026INR"`
+	PresentationDays         int `json:"presentationDays"`
+	QtyPlaces                int `json:"qtyPlaces"`
+	RatePlaces               int `json:"ratePlaces"`
 }
 
 func (s *Server) handleState(w http.ResponseWriter, r *http.Request) {
@@ -116,10 +118,12 @@ func (s *Server) handleState(w http.ResponseWriter, r *http.Request) {
 		Currencies: exportkit.Currencies(),
 		CheckRules: exportkit.CheckRules,
 		Defaults: defaultsInfo{
-			RealisationMonths: exportkit.DefaultRealisationMonths,
-			PresentationDays:  exportkit.DefaultPresentationDays,
-			QtyPlaces:         exportkit.QtyPlaces,
-			RatePlaces:        exportkit.RatePlaces,
+			RealisationMonths:        exportkit.DefaultRealisationMonths,
+			RealisationMonths2026:    exportkit.DefaultRealisationMonths2026,
+			RealisationMonths2026INR: exportkit.DefaultRealisationMonths2026INR,
+			PresentationDays:         exportkit.DefaultPresentationDays,
+			QtyPlaces:                exportkit.QtyPlaces,
+			RatePlaces:               exportkit.RatePlaces,
 		},
 	}
 	for _, m := range exportkit.AllMarkets() {

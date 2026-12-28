@@ -910,6 +910,8 @@
 
     var p = state.params || {};
     byId("s-realisation").value = p.realisationMonths || "";
+    byId("s-realisation26").value = p.realisationMonths2026 || "";
+    byId("s-realisation26inr").value = p.realisationMonths2026INR || "";
     byId("s-presentation").value = p.presentationDays || "";
     byId("s-lut").value = p.lutValidTo || "";
     byId("s-rcmc").value = p.rcmcValidTo || "";
@@ -964,6 +966,8 @@
       },
       params: {
         realisationMonths: parseInt(byId("s-realisation").value, 10) || 0,
+        realisationMonths2026: parseInt(byId("s-realisation26").value, 10) || 0,
+        realisationMonths2026INR: parseInt(byId("s-realisation26inr").value, 10) || 0,
         presentationDays: parseInt(byId("s-presentation").value, 10) || 0,
         lutValidTo: byId("s-lut").value,
         rcmcValidTo: byId("s-rcmc").value,

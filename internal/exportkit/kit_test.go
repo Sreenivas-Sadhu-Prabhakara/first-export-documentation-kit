@@ -244,3 +244,21 @@ func TestDraftTextStampsAndListsTheProblems(t *testing.T) {
 		t.Error("the problems are not listed in the text")
 	}
 }
+
+func TestAFileSavedBeforeThe2026SplitKeepsItsFigureForEarlierExports(t *testing.T) {
+	// A data file from before 29 December 2026 has one realisationMonths and
+	// none of the 2026 keys. Its figure is kept, for exports before 1 October
+	// 2026; the 2026 periods arrive at the regulation's 9 and 12.
+	raw := `{"params":{"realisationMonths":15},"shipments":[]}`
+	k := New()
+	if err := json.Unmarshal([]byte(raw), k); err != nil {
+		t.Fatal(err)
+	}
+	k.Normalise()
+	if k.Params.RealisationMonths != 15 {
+		t.Errorf("the saved figure changed to %d", k.Params.RealisationMonths)
+	}
+	if k.Params.RealisationMonths2026 != 9 || k.Params.RealisationMonths2026INR != 12 {
+		t.Errorf("the 2026 periods came up as %d and %d", k.Params.RealisationMonths2026, k.Params.RealisationMonths2026INR)
+	}
+}

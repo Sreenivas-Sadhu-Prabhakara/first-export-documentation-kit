@@ -661,6 +661,7 @@ func declarationSheet(s Shipment, exporter Party, regs Registrations, p Params) 
 			{Label: "Bank account for the proceeds", Value: orDash(regs.BankAccount)},
 		}})
 		d.Notes = append(d.Notes,
+			RoDTEPValidity(s),
 			"Check what your broker filed against this sheet before the goods are let out. A particular corrected after the bill is filed takes an amendment, and an amendment takes time and a fee.",
 			"The shipping bill is what your GST refund, your scheme claim and your bank's reporting of the proceeds are all matched against. One wrong digit in the invoice number here will hold up all three.")
 	} else {
@@ -695,15 +696,42 @@ func lutLine(regs Registrations) string {
 	return "payment of integrated tax, with a refund claimed afterwards"
 }
 
+// RealisationMonths is the period that governs this shipment, picked by its
+// date of shipment and its invoice currency, and whether it came from the 2026
+// Regulations. A shipment with no date yet gets the 2026 figure.
+func RealisationMonths(s Shipment, p Params) (months int, under2026 bool) {
+	if !s.ShipBy.Zero() && s.ShipBy.Before(FEMA2026From) {
+		return p.RealisationMonths, false
+	}
+	if s.Cur().Indian() {
+		return p.RealisationMonths2026INR, true
+	}
+	return p.RealisationMonths2026, true
+}
+
 func realisationLine(s Shipment, p Params) string {
 	if s.Market != India {
 		return "as your bank requires — " + CheckRules
 	}
-	out := fmt.Sprintf("%d months from the date of export, as set in this tool", p.RealisationMonths)
-	if !s.ShipBy.Zero() {
-		out += " — on a shipment of " + s.ShipBy.Long() + " that is " + s.ShipBy.AddMonths(p.RealisationMonths).Long()
+	months, under2026 := RealisationMonths(s, p)
+	var out string
+	if under2026 {
+		out = fmt.Sprintf("%d months from the date of shipment, under regulation 5 of the %s", months, FEMA2026Name)
+		if s.Cur().Indian() {
+			out += " — the period for an export invoiced in rupees"
+		} else {
+			out += fmt.Sprintf(" — %d months if the export is invoiced or settled in rupees", p.RealisationMonths2026INR)
+		}
+		if s.ShipBy.Zero() {
+			out += "; for an export from " + FEMA2026From.Long()
+		}
+	} else {
+		out = fmt.Sprintf("%d months from the date of export, as set in this tool for an export before %s (the %s, under which the period depended on the date of export) — confirm it with your bank", months, FEMA2026From.Long(), FEMA2015Name)
 	}
-	return out + ". " + CheckRules + " \u2014 the period is the Reserve Bank's and it has been varied before."
+	if !s.ShipBy.Zero() {
+		out += " — on a shipment of " + s.ShipBy.Long() + " that is " + s.ShipBy.AddMonths(months).Long()
+	}
+	return out + ". " + CheckRules + " \u2014 the bank can extend the period, and the Reserve Bank has varied it before."
 }
 
 func chargeOrNil(amount int64, cur Currency, included bool) string {

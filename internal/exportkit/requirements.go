@@ -460,12 +460,12 @@ var indiaRules = []rule{
 		code: "scheme-claim", seq: 21, stage: StageCustoms,
 		name:   "The scheme claimed on the shipping bill",
 		issuer: "Declared on the shipping bill; administered by Customs and the DGFT",
-		basis:  "Duty drawback under the Customs Act, 1962 and the drawback rules; the Remission of Duties and Taxes on Exported Products (RoDTEP) scheme under the Foreign Trade Policy. The rates, the caps and the eligibility of a given ITC-HS line are the schedules' — this tool holds no rate at all, " + CheckRules + ".",
+		basis:  "Duty drawback under the Customs Act, 1962 and the drawback rules; the Remission of Duties and Taxes on Exported Products (RoDTEP) scheme under the Foreign Trade Policy, notified for Let Export Orders up to 31 December 2026 (DGFT Notification 41/2026-27; CBIC Circular 55/2026-Customs). The rates, the caps and the eligibility of a given ITC-HS line are the schedules' — this tool holds no rate at all, " + CheckRules + ".",
 		applies: func(s Shipment) (Status, string) {
 			if s.Mode == ByPost {
 				return Recommended, "Whether a scheme can be claimed on a postal export at all is a question for the Foreign Post Office and your broker."
 			}
-			return Recommended, "A scheme has to be claimed on the shipping bill when it is filed. It cannot be added afterwards without an amendment, and a first-time exporter who leaves the declaration blank has quietly given up the remission. Decide with your broker before filing, and check the schedule for your own ITC-HS line."
+			return Recommended, "A scheme has to be claimed on the shipping bill when it is filed. It cannot be added afterwards without an amendment, and a first-time exporter who leaves the declaration blank has quietly given up the remission. Decide with your broker before filing, and check the schedule for your own ITC-HS line. " + RoDTEPValidity(s)
 		},
 	},
 	{
@@ -501,7 +501,7 @@ var indiaRules = []rule{
 		code: "ebrc", seq: 100, stage: StageAfter,
 		name:      "Electronic Bank Realisation Certificate (eBRC), and the bank closing the shipping bill",
 		issuer:    "Generated on the DGFT platform once your bank has reported the realisation; the bank closes the bill in the Reserve Bank's Export Data Processing and Monitoring System (EDPMS)",
-		basis:     "The Foreign Exchange Management Act, 1999 and the Foreign Exchange Management (Export of Goods and Services) Regulations, 2015: the full export value is to be realised and repatriated within the period allowed. The general period has been nine months and it has been varied before — the period in this tool is a setting labelled " + CheckRules + ".",
+		basis:     "The Foreign Exchange Management Act, 1999 and, for an export from 1 October 2026, the " + FEMA2026Name + " (before that day, the " + FEMA2015Name + "): the full export value is to be realised and repatriated within the period allowed. Under regulation 5 of the 2026 Regulations that is nine months from shipment, or twelve when the export is invoiced or settled in rupees, and the bank can extend it; for an earlier export it depended on the date of export. The periods in this tool are settings labelled " + CheckRules + ".",
 		statutory: true,
 		companion: "export-proceeds-radar-edpms-ebrc",
 		applies:   always("The shipment is not finished when the goods leave. Until your bank reports the money and the shipping bill is closed, the bill sits outstanding against your IEC, and an outstanding bill is what stops the next shipment and any scheme claim. Ask your bank for the inward remittance advice as soon as the money lands."),
@@ -734,4 +734,15 @@ func itoa(n int) string {
 		n /= 10
 	}
 	return string(digits)
+}
+
+// RoDTEPValidity is the dated caution on RoDTEP for this shipment. The Let
+// Export Order date decides; the tool knows only the planned shipment date, so
+// it judges by that and says so. Duty drawback is not affected.
+func RoDTEPValidity(s Shipment) string {
+	last := RoDTEPLastLEO.Long()
+	if !s.ShipBy.Zero() && s.ShipBy.After(RoDTEPLastLEO) {
+		return "RoDTEP: scheme validity not confirmed for this shipment. RoDTEP is notified only for a Let Export Order dated up to " + last + ", and none had been found in a search on 29 December 2026 — do not price the order on it until one is notified. Duty drawback is not affected."
+	}
+	return "RoDTEP is notified only for a Let Export Order dated up to " + last + "; the Let Export Order date decides, not the date you planned to ship, so if it slips past that day the scheme's validity is not confirmed. Duty drawback is not affected."
 }

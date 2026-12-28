@@ -258,25 +258,75 @@ func TestTheDeclarationSheetStatesTheHomeCurrencyValueOrSaysItCannot(t *testing.
 	}
 }
 
-func TestTheDeclarationSheetDoesNotAssertARealisationPeriod(t *testing.T) {
+func TestTheRealisationPeriodFollowsTheDateOfExportAndTheCurrency(t *testing.T) {
 	exporter, regs := SampleExporter()
-	s := SampleShipment()
 	p := SampleParams()
-	body := text(draftByCode(t, BuildDrafts(s, exporter, regs, p, nil), "declaration-sheet"))
-	if !strings.Contains(body, "9 months from the date of export, as set in this tool") {
-		t.Errorf("the realisation period is not presented as a setting: %s", body)
+	sheet := func(s Shipment, p Params) string {
+		return text(draftByCode(t, BuildDrafts(s, exporter, regs, p, nil), "declaration-sheet"))
 	}
-	if !strings.Contains(body, "it has been varied before") {
-		t.Error("the realisation period is stated without the warning that it changes")
-	}
-	// And it follows the setting, rather than a constant in the code.
+
+	// 30 September 2026 is the last day of the 2015 Regulations: the period is
+	// the user's own setting, and the sheet says to confirm it with the bank.
+	s := SampleShipment()
+	s.ShipBy = MustDate("2026-09-30")
 	p.RealisationMonths = 15
-	body = text(draftByCode(t, BuildDrafts(s, exporter, regs, p, nil), "declaration-sheet"))
-	if !strings.Contains(body, "15 months from the date of export") {
-		t.Error("the realisation period does not follow the setting")
+	body := sheet(s, p)
+	if !strings.Contains(body, "15 months from the date of export, as set in this tool for an export before 1 October 2026") ||
+		!strings.Contains(body, FEMA2015Name) || !strings.Contains(body, "confirm it with your bank") {
+		t.Errorf("a 30 September 2026 export should use the setting under the 2015 Regulations: %s", body)
 	}
-	if !strings.Contains(body, "12 March 2028") {
-		t.Errorf("a 12 December 2026 shipment plus fifteen months is 12 March 2028; the sheet says otherwise")
+	if !strings.Contains(body, "30 December 2027") {
+		t.Error("30 September 2026 plus fifteen months is 30 December 2027")
+	}
+
+	// 1 October 2026 is the first day of the 2026 Regulations: nine months for
+	// a foreign-currency invoice, whatever the old setting says.
+	s.ShipBy = MustDate("2026-10-01")
+	body = sheet(s, p)
+	if !strings.Contains(body, "9 months from the date of shipment, under regulation 5 of the "+FEMA2026Name) {
+		t.Errorf("a 1 October 2026 EUR export should get nine months under the 2026 Regulations: %s", body)
+	}
+	if !strings.Contains(body, "12 months if the export is invoiced or settled in rupees") || !strings.Contains(body, "1 July 2027") {
+		t.Errorf("the EUR line should name the rupee period and fall due on 1 July 2027: %s", body)
+	}
+	if strings.Contains(body, "15 months") {
+		t.Error("the pre-October setting leaked into a 2026-Regulations export")
+	}
+
+	// The same day, invoiced in rupees: twelve months.
+	s.Currency = "INR"
+	body = sheet(s, p)
+	if !strings.Contains(body, "12 months from the date of shipment") || !strings.Contains(body, "1 October 2027") {
+		t.Errorf("a rupee-invoiced export from 1 October 2026 gets twelve months, due 1 October 2027: %s", body)
+	}
+
+	// Both 2026 figures follow the settings rather than a constant.
+	p.RealisationMonths2026INR = 18
+	if !strings.Contains(sheet(s, p), "18 months from the date of shipment") {
+		t.Error("the rupee period does not follow its setting")
+	}
+	if !strings.Contains(body, "the bank can extend the period") || !strings.Contains(body, CheckRules) {
+		t.Error("the realisation period is stated without the warning that it can change")
+	}
+}
+
+func TestRoDTEPIsFlaggedAfterTheLastNotifiedLetExportOrder(t *testing.T) {
+	s := SampleShipment()
+	s.ShipBy = MustDate("2026-12-31")
+	if got := RoDTEPValidity(s); strings.Contains(got, "not confirmed for this shipment") || !strings.Contains(got, "31 December 2026") {
+		t.Errorf("31 December 2026 is the last notified day: %s", got)
+	}
+	s.ShipBy = MustDate("2027-01-01")
+	got := RoDTEPValidity(s)
+	if !strings.Contains(got, "scheme validity not confirmed for this shipment") || !strings.Contains(got, "Duty drawback is not affected") {
+		t.Errorf("a 1 January 2027 shipment must be told RoDTEP is not confirmed: %s", got)
+	}
+	exporter, regs := SampleExporter()
+	if body := text(draftByCode(t, BuildDrafts(s, exporter, regs, SampleParams(), nil), "declaration-sheet")); !strings.Contains(body, "scheme validity not confirmed") {
+		t.Error("the declaration sheet does not carry the RoDTEP caution")
+	}
+	if r := find(t, Requirements(s, Registrations{}, DefaultParams(), Date{}), "scheme-claim"); !strings.Contains(r.Why, "scheme validity not confirmed") {
+		t.Errorf("the scheme-claim requirement does not carry the RoDTEP caution: %+v", r)
 	}
 }
 

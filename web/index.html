@@ -563,11 +563,22 @@
 
     <h3 class="sub">Periods and deadlines — every one of them yours to set</h3>
     <p class="hint"><strong>There is no fee table anywhere in this tool, and no rate.</strong> A certificate-of-origin fee is the issuing body's, a fumigation charge is the provider's, a scheme rate is a schedule's. Everything below is a period or a date, shipped as a starting point and labelled <em>check current rules</em>, and the tool's arithmetic follows your figure the moment you change it. A sister tool in this catalogue once hardcoded a realisation period that later changed; that is why none of these is a constant.</p>
+    <p class="hint"><strong>Realisation of the proceeds (India).</strong> From 1 October 2026 the Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026 (FEMA 23(R)/2026-RB) replaced the 2015 Regulations: nine months from shipment, or twelve when the export is invoiced or settled in rupees, and your bank can extend either. The tool picks the period by the shipment date and the invoice currency. Until 29 December 2026 this tool had one realisation setting for every shipment; a figure you saved then is kept in the first box and now applies only to exports before 1 October 2026, where the period depended on the date of export &mdash; confirm it with your bank.</p>
     <div class="row3">
       <div class="field">
-        <label for="s-realisation">Period to realise the proceeds <span class="hint">months from the date of export — check current rules</span></label>
+        <label for="s-realisation">Realisation period, export before 1 Oct 2026 <span class="hint">months; the figure your bank confirms — check current rules</span></label>
         <div class="inp has-suf"><input type="number" id="s-realisation" min="1" max="120" step="1"><span class="suf">months</span></div>
       </div>
+      <div class="field">
+        <label for="s-realisation26">Realisation period, export from 1 Oct 2026 <span class="hint">months from shipment; FEMA 23(R)/2026-RB reg. 5 says 9 — check current rules</span></label>
+        <div class="inp has-suf"><input type="number" id="s-realisation26" min="1" max="120" step="1"><span class="suf">months</span></div>
+      </div>
+      <div class="field">
+        <label for="s-realisation26inr">… invoiced or settled in rupees <span class="hint">months; reg. 5 says 12 — check current rules</span></label>
+        <div class="inp has-suf"><input type="number" id="s-realisation26inr" min="1" max="120" step="1"><span class="suf">months</span></div>
+      </div>
+    </div>
+    <div class="row3">
       <div class="field">
         <label for="s-presentation">Presentation period under a credit <span class="hint">days after shipment; read your own credit</span></label>
         <div class="inp has-suf"><input type="number" id="s-presentation" min="0" max="365" step="1"><span class="suf">days</span></div>

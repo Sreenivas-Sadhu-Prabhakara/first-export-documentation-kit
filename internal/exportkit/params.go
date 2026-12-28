@@ -1,5 +1,7 @@
 package exportkit
 
+import "time"
+
 // Every period, deadline and fee this tool uses lives in this file and in the
 // Params struct below, and every one of them is editable inside the tool and
 // labelled "check current rules" where the user sees it.
@@ -22,17 +24,56 @@ package exportkit
 // interface than in another.
 const CheckRules = "check current rules"
 
+// ---------- India: realisation of export proceeds, and RoDTEP ----------
+//
+// Every dated legal figure the tool prints lives here, with its source and the
+// day it took effect. README.md carries the same rows with the source URLs.
+
+// FEMA2026From is the day the Foreign Exchange Management (Export and Import
+// of Goods and Services) Regulations, 2026 (FEMA 23(R)/2026-RB) replaced the
+// 2015 Regulations. An export on or after this day is governed by the 2026
+// Regulations, an earlier one by the 2015 Regulations as they then stood.
+// Source: RBI notification FEMA 23(R)/2026-RB, regulation 5, as amended on 22
+// September 2026 and 2 November 2026 (both effective 1 October 2026).
+var FEMA2026From = NewDate(2026, time.October, 1)
+
+// The two regulations, named once so the interface cannot word them two ways.
+const (
+	FEMA2026Name = "Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026 (FEMA 23(R)/2026-RB)"
+	FEMA2015Name = "Foreign Exchange Management (Export of Goods and Services) Regulations, 2015"
+)
+
+// Realisation periods under regulation 5 of the 2026 Regulations, from 1
+// October 2026: nine months from shipment, twelve when the export is invoiced
+// or settled in Indian rupees. The bank can extend either on request.
+const (
+	DefaultRealisationMonths2026    = 9
+	DefaultRealisationMonths2026INR = 12
+)
+
+// RoDTEPLastLEO is the last Let Export Order date for which RoDTEP (and RoSCTL)
+// was notified: DGFT Notification 41/2026-27 (Appendix 4R/4RE) extended the
+// scheme to 31 December 2026, and CBIC Circular 55/2026-Customs of 10 December
+// 2026 makes the Let Export Order date decide, not the filing or the sailing.
+// No later extension had been found in a search on 29 December 2026.
+var RoDTEPLastLEO = NewDate(2026, time.December, 31)
+
 // Params are the figures the user can change. Every field is a period, a
 // deadline or a lead time; the only amounts are ones the user types in.
 type Params struct {
-	// RealisationMonths is how long after the date of export the full export
-	// value is to be brought into the country. It drives one line on the
-	// "after the shipment" step and nothing else in this tool. The general
-	// rule under the Foreign Exchange Management Act, 1999 and the Foreign
-	// Exchange Management (Export of Goods and Services) Regulations, 2015
-	// has been nine months, and it has been varied before, for particular
-	// periods and particular exporters. Confirm it with your bank.
+	// RealisationMonths is the realisation period for an export made BEFORE
+	// 1 October 2026, under the 2015 Regulations as they stood on the date of
+	// export. That period was varied more than once in 2025-26, so it is the
+	// figure your bank confirms for your own shipment. Until 29 December 2026
+	// this one setting applied to every shipment; a figure saved then is kept
+	// and still applies, to the earlier exports it was set for.
 	RealisationMonths int `json:"realisationMonths"`
+
+	// RealisationMonths2026 and RealisationMonths2026INR are the periods for
+	// an export on or after FEMA2026From: regulation 5 of the 2026
+	// Regulations, nine months, or twelve when invoiced in rupees.
+	RealisationMonths2026    int `json:"realisationMonths2026"`
+	RealisationMonths2026INR int `json:"realisationMonths2026INR"`
 
 	// LUTValidTo is the day the exporter's Letter of Undertaking in Form GST
 	// RFD-11 runs to. An LUT is filed for a financial year, but the tool
@@ -111,11 +152,13 @@ func DefaultParams() Params {
 		leads[code] = days
 	}
 	return Params{
-		RealisationMonths:  DefaultRealisationMonths,
-		IECUpdateFromMonth: DefaultIECFromMonth,
-		IECUpdateToMonth:   DefaultIECToMonth,
-		LeadDays:           leads,
-		PresentationDays:   DefaultPresentationDays,
+		RealisationMonths:        DefaultRealisationMonths,
+		RealisationMonths2026:    DefaultRealisationMonths2026,
+		RealisationMonths2026INR: DefaultRealisationMonths2026INR,
+		IECUpdateFromMonth:       DefaultIECFromMonth,
+		IECUpdateToMonth:         DefaultIECToMonth,
+		LeadDays:                 leads,
+		PresentationDays:         DefaultPresentationDays,
 	}
 }
 
@@ -124,6 +167,12 @@ func DefaultParams() Params {
 func (p *Params) Normalise() {
 	if p.RealisationMonths <= 0 || p.RealisationMonths > MaxMonths {
 		p.RealisationMonths = DefaultRealisationMonths
+	}
+	if p.RealisationMonths2026 <= 0 || p.RealisationMonths2026 > MaxMonths {
+		p.RealisationMonths2026 = DefaultRealisationMonths2026
+	}
+	if p.RealisationMonths2026INR <= 0 || p.RealisationMonths2026INR > MaxMonths {
+		p.RealisationMonths2026INR = DefaultRealisationMonths2026INR
 	}
 	if p.PresentationDays < 0 || p.PresentationDays > MaxLeadDays {
 		p.PresentationDays = DefaultPresentationDays

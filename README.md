@@ -103,7 +103,8 @@ tool's arithmetic follows your figure the moment you set one.
 | **RCMC** from an export promotion council | The Foreign Trade Policy: held by an exporter seeking a benefit under the Policy | Recommended, with its validity checked against the invoice date. Which council registers your line is a **different tool's job** — see below. |
 | **Insurance** under **CIF** and **CIP**: minimum cover Institute Cargo Clauses (C) and (A) | Incoterms 2020. Which edition your contract names is yours to confirm | Required only under those two terms; recommended under every other, and the premium is kept out of the invoice value where the term does not put it there. |
 | **UCP 600** presentation period where a credit is silent: 21 calendar days after shipment, never later than the expiry | The credit itself governs; read your own | A setting. The shipment date, the presentation period and the credit expiry are checked against each other. |
-| **eBRC**, and the bank closing the shipping bill in **EDPMS** | FEMA, 1999; Foreign Exchange Management (Export of Goods and Services) Regulations, 2015. **The realisation period is a setting labelled "check current rules"** — the general rule has been nine months and it has been varied before | One line on the declaration sheet and one requirement after the shipment. No due date is asserted from a constant. |
+| **eBRC**, and the bank closing the shipping bill in **EDPMS**; the **realisation period** | FEMA, 1999. For an export **from 1 October 2026**: **Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026 (FEMA 23(R)/2026-RB)**, regulation 5 — **9 months** from shipment, **12 months** when invoiced or settled in rupees; the bank can extend. Source: <https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13277> (in force 1 October 2026, read 22 December 2026). For an export **before 1 October 2026**: the Foreign Exchange Management (Export of Goods and Services) Regulations, 2015, under which the period depended on the date of export — the figure your bank confirms | The tool picks the period by the shipment date and the invoice currency, from three settings labelled "check current rules" (9 and 12 shipped for the 2026 Regulations; your own figure for earlier exports). One line on the declaration sheet and one requirement after the shipment. |
+| **RoDTEP** end date | DGFT Notification 41/2026-27 (30 September 2026): RoDTEP continues to **31 December 2026**; CBIC Circular 55/2026-Customs (10 December 2026): the **Let Export Order date** decides. Sources: <https://taxguru.in/dgft/rodtep-scheme-extended-december-31-2026-dta-aa-sez-eou-exports.html>, <https://newsonair.gov.in/government-extends-rodtep-scheme-upto-31st-december-2026/>, <https://raspinternational.in/blog/rodtep-extended-december-2026/> (read 22 and 29 December 2026; no later extension found) | A shipment planned after 31 December 2026 is told "scheme validity not confirmed" on the scheme-claim row and the declaration sheet. Duty drawback is not affected. The tool holds no RoDTEP rate. |
 | **Dangerous goods declaration** | IATA Dangerous Goods Regulations (air); IMDG Code (sea) | Raised when lacquer, solvent, an aerosol or a battery is in the pack. |
 | **DENR** clearance for wood and forest products; **PhilFIDA** for Philippine fibres; **PEZA** for ecozone locators | The Department's, the Authority's and the Zone's own regimes — **check current rules** | Raised by the matching flag, naming the body and asking you to confirm what applies. |
 
@@ -149,9 +150,13 @@ apart. Every number in the example is invented.
 - **It holds no fee table and no rate.** Not a certificate-of-origin fee, not a drawback or RoDTEP
   rate, not a scheme eligibility. Those are set by the issuing body or by a schedule, they change,
   and a stale number in a tool is worse than no number.
-- **It states no realisation period of its own.** The period is a setting you confirm with your bank.
-  A sister tool in this catalogue once hardcoded one that later changed; that is why none of these is
-  a constant.
+- **The realisation period is a setting, picked by date.** From 1 October 2026 the tool ships the 2026
+  Regulations' 9 and 12 months as editable figures; for an earlier export it uses the figure you
+  confirm with your bank. It does not track a bank's extension for a particular shipment, nor the
+  date-of-sale rule for goods sent to a warehouse abroad. A sister tool in this catalogue once hardcoded
+  a period that later changed; that is why none of these is a constant.
+- **RoDTEP is judged by the planned shipment date.** The Let Export Order date decides; if it slips past
+  31 December 2026 the scheme's validity is not confirmed, whatever the planned date said.
 - **It does not verify a number is live.** It checks the shapes that have a published shape — GSTIN
   length and its PAN segment, IEC length — and says nothing about the rest.
 - **It does not classify your goods.** It judges the *length* of an HS code; it will not tell you
