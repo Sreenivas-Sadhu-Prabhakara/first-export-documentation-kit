@@ -742,7 +742,7 @@ func itoa(n int) string {
 func RoDTEPValidity(s Shipment) string {
 	last := RoDTEPLastLEO.Long()
 	if !s.ShipBy.Zero() && s.ShipBy.After(RoDTEPLastLEO) {
-		return "RoDTEP: scheme validity not confirmed for this shipment. RoDTEP is notified only for a Let Export Order dated up to " + last + ", and none had been found in a search on 29 December 2026 — do not price the order on it until one is notified. Duty drawback is not affected."
+		return "RoDTEP: scheme validity not confirmed for this shipment. RoDTEP is notified only for a Let Export Order dated up to " + last + ", and no extension had been found in a search on 29 December 2026 — do not price the order on it until one is notified. Duty drawback is not affected."
 	}
 	return "RoDTEP is notified only for a Let Export Order dated up to " + last + "; the Let Export Order date decides, not the date you planned to ship, so if it slips past that day the scheme's validity is not confirmed. Duty drawback is not affected."
 }

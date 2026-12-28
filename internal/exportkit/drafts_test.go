@@ -271,7 +271,7 @@ func TestTheRealisationPeriodFollowsTheDateOfExportAndTheCurrency(t *testing.T) 
 	s.ShipBy = MustDate("2026-09-30")
 	p.RealisationMonths = 15
 	body := sheet(s, p)
-	if !strings.Contains(body, "15 months from the date of export, as set in this tool for an export before 1 October 2026") ||
+	if !strings.Contains(body, "15 months from the date of export (due by 30 December 2027 on a shipment of 30 September 2026), as set in this tool for an export before 1 October 2026") ||
 		!strings.Contains(body, FEMA2015Name) || !strings.Contains(body, "confirm it with your bank") {
 		t.Errorf("a 30 September 2026 export should use the setting under the 2015 Regulations: %s", body)
 	}
@@ -283,7 +283,9 @@ func TestTheRealisationPeriodFollowsTheDateOfExportAndTheCurrency(t *testing.T) 
 	// a foreign-currency invoice, whatever the old setting says.
 	s.ShipBy = MustDate("2026-10-01")
 	body = sheet(s, p)
-	if !strings.Contains(body, "9 months from the date of shipment, under regulation 5 of the "+FEMA2026Name) {
+	// The due date sits right after the nine months it comes from, not after
+	// the rupee period named later in the line (review, 29 December 2026).
+	if !strings.Contains(body, "9 months from the date of shipment (due by 1 July 2027 on a shipment of 1 October 2026), under regulation 5 of the "+FEMA2026Name) {
 		t.Errorf("a 1 October 2026 EUR export should get nine months under the 2026 Regulations: %s", body)
 	}
 	if !strings.Contains(body, "12 months if the export is invoiced or settled in rupees") || !strings.Contains(body, "1 July 2027") {
@@ -296,7 +298,7 @@ func TestTheRealisationPeriodFollowsTheDateOfExportAndTheCurrency(t *testing.T) 
 	// The same day, invoiced in rupees: twelve months.
 	s.Currency = "INR"
 	body = sheet(s, p)
-	if !strings.Contains(body, "12 months from the date of shipment") || !strings.Contains(body, "1 October 2027") {
+	if !strings.Contains(body, "12 months from the date of shipment (due by 1 October 2027 on a shipment of 1 October 2026)") {
 		t.Errorf("a rupee-invoiced export from 1 October 2026 gets twelve months, due 1 October 2027: %s", body)
 	}
 
@@ -318,7 +320,7 @@ func TestRoDTEPIsFlaggedAfterTheLastNotifiedLetExportOrder(t *testing.T) {
 	}
 	s.ShipBy = MustDate("2027-01-01")
 	got := RoDTEPValidity(s)
-	if !strings.Contains(got, "scheme validity not confirmed for this shipment") || !strings.Contains(got, "Duty drawback is not affected") {
+	if !strings.Contains(got, "scheme validity not confirmed for this shipment") || !strings.Contains(got, "no extension had been found") || !strings.Contains(got, "Duty drawback is not affected") {
 		t.Errorf("a 1 January 2027 shipment must be told RoDTEP is not confirmed: %s", got)
 	}
 	exporter, regs := SampleExporter()

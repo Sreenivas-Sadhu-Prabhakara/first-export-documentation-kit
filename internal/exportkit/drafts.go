@@ -714,9 +714,15 @@ func realisationLine(s Shipment, p Params) string {
 		return "as your bank requires — " + CheckRules
 	}
 	months, under2026 := RealisationMonths(s, p)
+	// The due date sits right after the period it comes from, so it cannot be
+	// read against the rupee period named later in the same line.
+	due := ""
+	if !s.ShipBy.Zero() {
+		due = " (due by " + s.ShipBy.AddMonths(months).Long() + " on a shipment of " + s.ShipBy.Long() + ")"
+	}
 	var out string
 	if under2026 {
-		out = fmt.Sprintf("%d months from the date of shipment, under regulation 5 of the %s", months, FEMA2026Name)
+		out = fmt.Sprintf("%d months from the date of shipment%s, under regulation 5 of the %s", months, due, FEMA2026Name)
 		if s.Cur().Indian() {
 			out += " — the period for an export invoiced in rupees"
 		} else {
@@ -726,10 +732,7 @@ func realisationLine(s Shipment, p Params) string {
 			out += "; for an export from " + FEMA2026From.Long()
 		}
 	} else {
-		out = fmt.Sprintf("%d months from the date of export, as set in this tool for an export before %s (the %s, under which the period depended on the date of export) — confirm it with your bank", months, FEMA2026From.Long(), FEMA2015Name)
-	}
-	if !s.ShipBy.Zero() {
-		out += " — on a shipment of " + s.ShipBy.Long() + " that is " + s.ShipBy.AddMonths(months).Long()
+		out = fmt.Sprintf("%d months from the date of export%s, as set in this tool for an export before %s (the %s, under which the period depended on the date of export) — confirm it with your bank", months, due, FEMA2026From.Long(), FEMA2015Name)
 	}
 	return out + ". " + CheckRules + " \u2014 the bank can extend the period, and the Reserve Bank has varied it before."
 }
